@@ -1,0 +1,11 @@
+{
+  "Group": "cryptobench",
+  "Name": "EasyAnnounce",
+  "Version": "1.0.0",
+  "Main": "com.easyannounce.EasyAnnounce",
+  "Description": "Announcement plugin for your Hytale server",
+  "Authors": [],
+  "Website": "",
+  "Dependencies": {},
+  "OptionalDependencies": {}
+}
