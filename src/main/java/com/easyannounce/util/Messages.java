@@ -72,4 +72,56 @@ public class Messages {
     public static Message usageToggle() {
         return Message.raw("Usage: /announce toggle <id>").color(RED);
     }
+
+    public static Message usageEdit() {
+        return Message.raw("Usage: /announce edit <id>").color(RED);
+    }
+
+    public static Message usageDelete() {
+        return Message.raw("Usage: /announce delete <id>").color(RED);
+    }
+
+    public static Message announcementCreated(String id) {
+        return Message.raw("Announcement '").color(GREEN)
+            .insert(Message.raw(id).color(AQUA))
+            .insert(Message.raw("' created!").color(GREEN));
+    }
+
+    public static Message announcementUpdated(String id) {
+        return Message.raw("Announcement '").color(GREEN)
+            .insert(Message.raw(id).color(AQUA))
+            .insert(Message.raw("' updated!").color(GREEN));
+    }
+
+    public static Message announcementDeleted(String id) {
+        return Message.raw("Announcement '").color(YELLOW)
+            .insert(Message.raw(id).color(AQUA))
+            .insert(Message.raw("' deleted.").color(YELLOW));
+    }
+
+    public static Message confirmDelete(String id) {
+        return Message.raw("Type ").color(YELLOW)
+            .insert(Message.raw("/announce delete " + id + " confirm").color(RED))
+            .insert(Message.raw(" to confirm deletion.").color(YELLOW));
+    }
+
+    public static Message idAlreadyExists(String id) {
+        return Message.raw("An announcement with ID '" + id + "' already exists.").color(RED);
+    }
+
+    public static Message idRequired() {
+        return Message.raw("ID is required.").color(RED);
+    }
+
+    public static Message messageRequired() {
+        return Message.raw("Message is required.").color(RED);
+    }
+
+    public static Message intervalMustBePositive() {
+        return Message.raw("Interval must be a positive number.").color(RED);
+    }
+
+    public static Message openingEditor() {
+        return Message.raw("Opening announcement editor...").color(GRAY);
+    }
 }

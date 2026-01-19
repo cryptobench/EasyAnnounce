@@ -1,0 +1,223 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {
+
+  $C.@Container {
+    Anchor: (Width: 700, Height: 550);
+
+    #Title {
+      Group {
+        Label #TitleLabel {
+          Text: "Announcement Editor";
+          Style: (
+            FontSize: 24,
+            RenderBold: true,
+            RenderUppercase: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Bottom: 10);
+        }
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 20, Right: 20);
+
+      // ID Field
+      Group #IdGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 12);
+
+        Label #IdLabel {
+          Text: "ID:";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #IdField {
+          Anchor: (Height: 32);
+          Style: (
+            FontSize: 13,
+            TextColor: #ffffff(0.85)
+          );
+          FlexWeight: 1;
+        }
+      }
+
+      // Prefix Field
+      Group #PrefixGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 12);
+
+        Label #PrefixLabel {
+          Text: "Prefix:";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #PrefixField {
+          Anchor: (Height: 32);
+          Style: (
+            FontSize: 13,
+            TextColor: #ffffff(0.85)
+          );
+          FlexWeight: 1;
+        }
+      }
+
+      // Message Field
+      Group #MessageGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 12);
+
+        Label #MessageLabel {
+          Text: "Message:";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #MessageField {
+          Anchor: (Height: 32);
+          Style: (
+            FontSize: 13,
+            TextColor: #ffffff(0.85)
+          );
+          FlexWeight: 1;
+        }
+      }
+
+      // Interval Field
+      Group #IntervalGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 12);
+
+        Label #IntervalLabel {
+          Text: "Interval (s):";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #IntervalField {
+          Anchor: (Height: 32, Width: 100);
+          Style: (
+            FontSize: 13,
+            TextColor: #ffffff(0.85)
+          );
+        }
+
+        Label #IntervalHint {
+          Text: "(seconds between broadcasts)";
+          Style: (
+            FontSize: 12,
+            TextColor: #aaaaaa
+          );
+          Anchor: (Left: 10);
+        }
+      }
+
+      // Permission Field
+      Group #PermissionGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 12);
+
+        Label #PermissionLabel {
+          Text: "Permission:";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@TextField #PermissionField {
+          Anchor: (Height: 32);
+          Style: (
+            FontSize: 13,
+            TextColor: #ffffff(0.85)
+          );
+          FlexWeight: 1;
+        }
+      }
+
+      // Enabled Checkbox
+      Group #EnabledGroup {
+        LayoutMode: Left;
+        Anchor: (Bottom: 16);
+
+        Label #EnabledLabel {
+          Text: "Enabled:";
+          Style: (
+            FontSize: 14,
+            RenderBold: true,
+            TextColor: #ffffff
+          );
+          Anchor: (Width: 100);
+        }
+
+        $C.@CheckBoxWithLabel #EnabledSetting {
+          @Text = "Broadcast this announcement";
+        }
+      }
+
+      // Separator
+      Group #Separator {
+        Anchor: (Height: 1, Bottom: 12);
+        OutlineColor: #93844c;
+        OutlineSize: 0.5;
+      }
+
+      // Status Message
+      Label #StatusMessage {
+        Text: "";
+        Style: (
+          FontSize: 14,
+          TextColor: #aaaaaa
+        );
+        Anchor: (Bottom: 16);
+      }
+
+      // Buttons
+      Group #ButtonGroup {
+        LayoutMode: Right;
+        Anchor: (Bottom: 10);
+
+        $C.@TextButton #PreviewButton {
+          Text: "Preview";
+          Padding: (Left: 16, Right: 16, Top: 8, Bottom: 8);
+          Anchor: (Right: 10);
+        }
+
+        $C.@TextButton #SaveButton {
+          Text: "Save";
+          Padding: (Left: 16, Right: 16, Top: 8, Bottom: 8);
+          Anchor: (Right: 10);
+        }
+
+        $C.@CancelTextButton #CancelButton {
+          Text: "Cancel";
+          Padding: (Left: 16, Right: 16, Top: 8, Bottom: 8);
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

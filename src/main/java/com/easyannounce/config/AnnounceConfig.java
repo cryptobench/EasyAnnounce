@@ -72,4 +72,18 @@ public class AnnounceConfig {
         }
         return null;
     }
+
+    public boolean announcementExists(String id) {
+        return findAnnouncement(id) != null;
+    }
+
+    public void addAnnouncement(ScheduledAnnouncement announcement) {
+        data.scheduledAnnouncements.add(announcement);
+        save();
+    }
+
+    public void removeAnnouncement(String id) {
+        data.scheduledAnnouncements.removeIf(a -> a.id.equalsIgnoreCase(id));
+        save();
+    }
 }
