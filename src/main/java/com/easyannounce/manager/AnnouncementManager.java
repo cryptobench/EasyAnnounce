@@ -9,6 +9,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
 
@@ -50,7 +51,6 @@ public class AnnouncementManager {
         }
 
         String fullMessage = announcement.prefix + announcement.message;
-        Message message = ColorParser.parse(fullMessage);
 
         Universe universe = Universe.get();
         if (universe == null) {
@@ -64,7 +64,34 @@ public class AnnouncementManager {
                 }
             }
 
-            playerRef.sendMessage(message);
+            // Replace placeholders with player-specific values
+            String playerMessage = ColorParser.replacePlaceholders(fullMessage, playerRef.getUsername());
+
+            // Parse and send each line as a separate message
+            for (Message message : ColorParser.parseMultiLine(playerMessage)) {
+                playerRef.sendMessage(message);
+            }
+        }
+    }
+
+    /**
+     * Broadcasts a raw message to all online players.
+     * Supports color codes, formatting tags, newlines, and placeholders.
+     */
+    public void broadcastRaw(String rawMessage) {
+        Universe universe = Universe.get();
+        if (universe == null) {
+            return;
+        }
+
+        for (PlayerRef playerRef : universe.getPlayers()) {
+            // Replace placeholders with player-specific values
+            String playerMessage = ColorParser.replacePlaceholders(rawMessage, playerRef.getUsername());
+
+            // Parse and send each line as a separate message
+            for (Message message : ColorParser.parseMultiLine(playerMessage)) {
+                playerRef.sendMessage(message);
+            }
         }
     }
 

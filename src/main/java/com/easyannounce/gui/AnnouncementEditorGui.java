@@ -2,6 +2,7 @@ package com.easyannounce.gui;
 
 import com.easyannounce.EasyAnnounce;
 import com.easyannounce.config.ScheduledAnnouncement;
+import com.easyannounce.util.ColorParser;
 import com.easyannounce.util.Messages;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -93,12 +94,16 @@ public class AnnouncementEditorGui extends InteractiveCustomUIPage<AnnouncementE
 
         // Handle Preview button
         if (data.preview != null) {
-            String previewMsg = prefixInput.isEmpty() ? messageInput : prefixInput + " " + messageInput;
+            String previewMsg = prefixInput.isEmpty() ? messageInput : prefixInput + messageInput;
             if (previewMsg.isEmpty()) {
                 statusMessage = "Enter a message to preview";
                 statusIsError = true;
             } else {
-                playerRef.sendMessage(com.hypixel.hytale.server.core.Message.raw(previewMsg));
+                // Replace placeholders with the player's name and parse colors/formatting
+                String processed = ColorParser.replacePlaceholders(previewMsg, playerRef.getUsername());
+                for (com.hypixel.hytale.server.core.Message msg : ColorParser.parseMultiLine(processed)) {
+                    playerRef.sendMessage(msg);
+                }
                 statusMessage = "Preview sent to chat!";
                 statusIsError = false;
             }

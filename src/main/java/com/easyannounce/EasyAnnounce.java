@@ -1,6 +1,7 @@
 package com.easyannounce;
 
 import com.easyannounce.commands.AnnounceCommand;
+import com.easyannounce.commands.BroadcastCommand;
 import com.easyannounce.config.AnnounceConfig;
 import com.easyannounce.listener.PlayerJoinListener;
 import com.easyannounce.manager.AnnouncementManager;
@@ -25,6 +26,7 @@ public class EasyAnnounce extends JavaPlugin {
         this.joinListener = new PlayerJoinListener(this);
 
         getCommandRegistry().registerCommand(new AnnounceCommand(this));
+        getCommandRegistry().registerCommand(new BroadcastCommand(this));
         getEventRegistry().registerGlobal(PlayerConnectEvent.class, joinListener::onPlayerConnect);
     }
 

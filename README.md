@@ -16,11 +16,26 @@ Automated announcements for your Hytale server! Welcome messages, vote reminders
 
 ---
 
+## Quick Reference
+
+| Feature | Syntax |
+|---------|--------|
+| Color | `{#RRGGBB}` (e.g., `{#FFAA00}` for gold) |
+| Bold | `{bold}text{/bold}` |
+| Italic | `{italic}text{/italic}` |
+| Newline | `{nl}` |
+| Player name | `{player}` or `{username}` |
+
+---
+
 ## Features
 
 - **Welcome Messages** - Greet players when they join
 - **Scheduled Announcements** - Vote reminders, tips, Discord links
+- **Manual Broadcasts** - Send one-time announcements via console or in-game
 - **Hex Colors** - Full RGB color support with `{#RRGGBB}`
+- **Text Formatting** - Bold and italic support
+- **Multi-line Messages** - Use `{nl}` for line breaks
 - **Per-Announcement Intervals** - Each message on its own timer
 - **Permission Filtering** - Show announcements to specific groups
 - **Hot Reload** - Change config without restarting
@@ -35,6 +50,25 @@ Automated announcements for your Hytale server! Welcome messages, vote reminders
 | `/announce status` | See what's running |
 | `/announce list` | List all announcements |
 | `/announce toggle <id>` | Enable/disable an announcement |
+| `/broadcast <message>` | Send a one-time broadcast to all players |
+
+### Broadcast Command
+
+Send instant announcements from console or in-game. Supports all formatting options.
+
+**Example:**
+```
+/broadcast {#555555}-----------{#FFAA00}{bold}STORE{/bold}{#555555}-----------{nl}{#FFFF55}{username} {#AAAAAA}purchased {#FFAA00}{bold}Wanderer{/bold}{nl}{#55FF55}+2 Homes {#555555}• {#55FF55}+5 Claims{nl}{#AAAAAA}Thank you for supporting {#FFFF55}HyFyve{#AAAAAA}!{nl}{#555555}---------------------------
+```
+
+This displays as multiple lines in chat:
+```
+-----------STORE-----------
+PlayerName purchased Wanderer
++2 Homes • +5 Claims
+Thank you for supporting HyFyve!
+---------------------------
+```
 
 ---
 
@@ -161,7 +195,9 @@ Repeating messages broadcast to all online players. Each announcement is indepen
 
 ---
 
-## Colors
+## Formatting
+
+### Colors
 
 Use `{#RRGGBB}` hex codes anywhere in your messages:
 
@@ -181,13 +217,43 @@ Use `{#RRGGBB}` hex codes anywhere in your messages:
 "{#FF5555}Warning: {#FFFFFF}PvP is enabled!"
 ```
 
+### Text Styling
+
+| Style | Tags | Example |
+|-------|------|---------|
+| Bold | `{bold}text{/bold}` | `{bold}Important!{/bold}` |
+| Italic | `{italic}text{/italic}` | `{italic}Hint:{/italic}` |
+
+**Example:**
+```
+"{#FFAA00}{bold}STORE{/bold} {#AAAAAA}New items available!"
+```
+
+### Newlines
+
+Use `{nl}` to create multi-line messages:
+
+```
+"{#55FF55}Line 1{nl}{#FFFFFF}Line 2{nl}{#AAAAAA}Line 3"
+```
+
+Each `{nl}` sends a separate chat message, so players see:
+```
+Line 1
+Line 2
+Line 3
+```
+
 ---
 
 ## Placeholders
 
 | Placeholder | Replaced with |
 |-------------|---------------|
-| `{player}` | Player's username (join messages only) |
+| `{player}` | Player's username |
+| `{username}` | Player's username (same as {player}) |
+
+**Note:** Placeholders work in all message types - join messages, scheduled announcements, and broadcasts. Each player sees their own name.
 
 ---
 
@@ -196,6 +262,7 @@ Use `{#RRGGBB}` hex codes anywhere in your messages:
 | Permission | What it does |
 |------------|--------------|
 | `announce.admin` | Access to `/announce` commands |
+| `announce.broadcast` | Access to `/broadcast` command |
 
 **Custom per-announcement:**
 

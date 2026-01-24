@@ -28,8 +28,11 @@ public class PlayerJoinListener {
         for (String rawMessage : joinConfig.messages) {
             String fullMessage = joinConfig.prefix + rawMessage;
             String processed = ColorParser.replacePlaceholders(fullMessage, playerName);
-            Message message = ColorParser.parse(processed);
-            player.sendMessage(message);
+
+            // Support multi-line messages
+            for (Message message : ColorParser.parseMultiLine(processed)) {
+                player.sendMessage(message);
+            }
         }
     }
 }
